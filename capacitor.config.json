@@ -1,0 +1,13 @@
+{
+  "appId": "com.ojas.flowos",
+  "appName": "Flow OS",
+  "webDir": "www",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "providers": [
+        "google.com"
+      ],
+      "skipNativeAuth": true
+    }
+  }
+}
