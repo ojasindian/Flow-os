@@ -121,3 +121,11 @@ nav button.active{color:#E2E8D6!important;font-weight:650}
     transform:translateX(calc(var(--active-index,0)*(100% + 5px)));
   }
 }
+
+@media(max-width:600px){
+  #nav{
+    background:rgba(5,5,5,.80)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(140%)!important;
+    backdrop-filter:blur(22px) saturate(140%)!important;
+  }
+}
