@@ -297,3 +297,94 @@ nav button.active{color:#F4F7ED!important}
   min-height:1.4em;
   margin:0!important;
 }
+
+
+/* Restore side-by-side progress fields without allowing native date overflow */
+#weightForm{width:100%;min-width:0}
+#weightForm .row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:end!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#weightForm .field{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:10px 0!important;
+}
+#weightForm .field label{display:block!important;line-height:18px!important;margin:0!important}
+#weightForm .field input{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0 8px!important;
+  font-size:13px!important;
+  line-height:normal!important;
+}
+#weightForm input[type="date"]{
+  -webkit-appearance:none;
+  appearance:none;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+}
+#weightForm input[type="date"]::-webkit-date-and-time-value{
+  text-align:left!important;
+  margin:0!important;
+  min-height:1.4em;
+}
+@media(max-width:360px){
+  #weightForm .row{gap:6px!important}
+  #weightForm .field input{font-size:11px!important;padding:0 5px!important}
+}
+
+/* Restore crisp octagonal date tiles with iPhone-like liquid glass */
+.date-list{overflow-x:auto!important;overflow-y:visible!important;padding:10px 4px 16px!important;gap:10px!important}
+.date-chip{
+  flex:0 0 68px!important;
+  width:68px!important;
+  min-width:68px!important;
+  height:68px!important;
+  min-height:68px!important;
+  aspect-ratio:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  padding:7px 4px!important;
+  clip-path:polygon(29% 0%,71% 0%,100% 29%,100% 71%,71% 100%,29% 100%,0% 71%,0% 29%)!important;
+  border:1px solid rgba(215,230,190,.38)!important;
+  border-radius:0!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035))!important;
+  color:#E5E9DE!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.06),0 5px 16px rgba(0,0,0,.38)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+  backdrop-filter:blur(18px) saturate(155%)!important;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+.date-chip strong{color:#B7E64A!important;font-size:20px!important;line-height:1.15!important}
+.date-chip span,.date-chip small{color:#C4C9BD!important;font-size:10px!important;line-height:1.2!important}
+.date-chip.selected{
+  background:linear-gradient(145deg,rgba(183,230,74,.48),rgba(125,165,45,.22))!important;
+  border-color:rgba(210,245,140,.78)!important;
+  color:#F6F9EF!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.1),0 0 18px rgba(183,230,74,.17),0 5px 16px rgba(0,0,0,.4)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%)!important;
+  backdrop-filter:blur(22px) saturate(180%)!important;
+}
+.date-chip.selected strong,.date-chip.selected small,.date-chip.selected span{color:#F6F9EF!important}
