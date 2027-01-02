@@ -511,3 +511,151 @@ nav button.active{color:#F4F7ED!important}
 #weightForm input[type="date"]::-webkit-date-and-time-value{
   transform:translateY(4px)!important;
 }
+
+
+/* FLOW OS — app-wide iOS Control Centre liquid-glass system */
+:root{
+  --glass-white:rgba(245,249,255,.16);
+  --glass-edge:rgba(255,255,255,.30);
+  --glass-soft:rgba(255,255,255,.075);
+  --glass-shadow:0 12px 32px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08);
+}
+html{
+  background:#080a08!important;
+  background-image:radial-gradient(ellipse at 12% 8%,rgba(183,230,74,.10),transparent 38%),radial-gradient(ellipse at 90% 38%,rgba(180,205,220,.09),transparent 42%)!important;
+}
+body{
+  background:transparent!important;
+  -webkit-font-smoothing:antialiased;
+}
+main{
+  position:relative;
+  isolation:isolate;
+}
+#view{position:relative}
+.card,.metric,.notice{
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--glass-edge)!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.18),transparent 48%),
+    linear-gradient(145deg,rgba(255,255,255,.135),rgba(255,255,255,.045) 48%,rgba(183,230,74,.035))!important;
+  box-shadow:var(--glass-shadow)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(175%)!important;
+  backdrop-filter:blur(28px) saturate(175%)!important;
+}
+.card::before,.metric::before,.notice::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.13),transparent 30%,transparent 72%,rgba(255,255,255,.035));
+}
+.card>* ,.metric>* ,.notice>*{position:relative}
+.metric{border-radius:22px!important}
+.metric strong{letter-spacing:-.8px;text-shadow:0 2px 14px rgba(255,255,255,.12)}
+h1,h2,h3{ text-shadow:0 1px 12px rgba(255,255,255,.07) }
+button,.btn,.auth{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.30)!important;
+  border-radius:999px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.075) 55%,rgba(255,255,255,.035))!important;
+  color:#F7F9F3!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.07),0 6px 18px rgba(0,0,0,.25)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(190%)!important;
+  backdrop-filter:blur(24px) saturate(190%)!important;
+  transition:transform .18s ease,filter .18s ease,background .18s ease;
+}
+button::after,.btn::after,.auth::after{
+  content:"";
+  position:absolute;
+  inset:1px 1px 48%;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0));
+}
+button:active,.btn:active{transform:scale(.975);filter:brightness(1.12)}
+button.primary{
+  border-color:rgba(220,255,160,.65)!important;
+  color:#F7FFE9!important;
+  background:linear-gradient(145deg,rgba(205,255,125,.50),rgba(132,180,52,.26) 55%,rgba(183,230,74,.14))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(255,255,255,.12),0 0 22px rgba(183,230,74,.13),0 8px 22px rgba(0,0,0,.30)!important;
+}
+.auth{color:#E5F5C8!important}
+input,textarea{
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:16px!important;
+  color:#F7F9F3!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.035),0 5px 15px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(170%)!important;
+  backdrop-filter:blur(22px) saturate(170%)!important;
+}
+input:focus,textarea:focus{
+  outline:none!important;
+  border-color:rgba(183,230,74,.72)!important;
+  box-shadow:0 0 0 3px rgba(183,230,74,.12),inset 0 1px 0 rgba(255,255,255,.25),0 5px 18px rgba(0,0,0,.22)!important;
+}
+.field label{color:rgba(238,242,231,.72)!important}
+.pill{
+  border-color:rgba(183,230,74,.45)!important;
+  background:rgba(183,230,74,.10);
+  backdrop-filter:blur(14px);
+}
+.item{border-color:rgba(255,255,255,.12)!important}
+.recent-item{
+  border-radius:14px!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.065),rgba(255,255,255,.015))!important;
+  padding:13px 14px!important;
+  margin:7px 0;
+}
+#nav{
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:25px!important;
+  background:linear-gradient(145deg,rgba(235,241,248,.19),rgba(130,140,150,.10) 55%,rgba(255,255,255,.055))!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 0 rgba(255,255,255,.08)!important;
+  -webkit-backdrop-filter:blur(32px) saturate(190%)!important;
+  backdrop-filter:blur(32px) saturate(190%)!important;
+}
+#nav::before{
+  border:1px solid rgba(255,255,255,.32)!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.09))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 3px 15px rgba(0,0,0,.20)!important;
+}
+#nav button,#nav button.active{
+  color:rgba(245,248,241,.72)!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.25);
+}
+#nav button.active{color:#FFFFFF!important}
+.date-list{scrollbar-width:none}
+.date-list::-webkit-scrollbar{display:none}
+.date-chip{border:1px solid rgba(255,255,255,.28)!important}
+.history-detail{min-height:130px}
+@media(max-width:600px){
+  main{padding-top:18px}
+  #nav{
+    left:12px!important;
+    right:12px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    width:auto!important;
+    max-width:calc(100% - 24px)!important;
+    padding:7px!important;
+    border:1px solid rgba(255,255,255,.25)!important;
+    border-radius:25px!important;
+    background:linear-gradient(145deg,rgba(230,238,246,.22),rgba(115,125,135,.12) 55%,rgba(255,255,255,.07))!important;
+  }
+  #nav::before{
+    left:7px!important;
+    top:7px!important;
+    bottom:7px!important;
+    width:calc((100% - 14px - 20px)/5)!important;
+  }
+  #nav button,#nav button.active{min-height:46px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
