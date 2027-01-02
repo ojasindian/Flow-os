@@ -679,3 +679,54 @@ input:focus,textarea:focus{
 .chart-single strong{display:block;font-size:28px;color:#DFFF9A}
 .chart-single span{color:#AEB5A5;font-size:12px}
 @media(max-width:380px){.chart-summary strong{font-size:18px}.chart-extremes{font-size:9px}}
+
+
+/* Navigation glass alignment fix: one centered moving capsule, no competing button sheen */
+#nav{
+  position:fixed!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:5px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+#nav::before{
+  left:7px!important;
+  right:auto!important;
+  width:calc((100% - 14px - 20px)/5)!important;
+  box-sizing:border-box!important;
+  transform:translate3d(calc(var(--active-index,0)*(100% + 5px)),0,0)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(225,235,245,.15) 52%,rgba(255,255,255,.09))!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.10),0 3px 14px rgba(0,0,0,.20)!important;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1)!important;
+  pointer-events:none!important;
+}
+#nav button::after,#nav button.active::after{display:none!important;content:none!important}
+#nav button,#nav button.active{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#nav button.active{color:#FFFFFF!important}
+@media(max-width:600px){
+  #nav{
+    left:12px!important;
+    right:12px!important;
+    width:auto!important;
+    max-width:calc(100% - 24px)!important;
+    padding:7px!important;
+  }
+  #nav::before{
+    left:7px!important;
+    width:calc((100% - 14px - 20px)/5)!important;
+    top:7px!important;
+    bottom:7px!important;
+    transform:translate3d(calc(var(--active-index,0)*(100% + 5px)),0,0)!important;
+  }
+}
