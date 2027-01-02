@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCredential, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, enableIndexedDbPersistence, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 const firebaseConfig={apiKey:'AIzaSyBMN_VKO9flgwghpFtBoToEPsdvKJ52hR0',authDomain:'flow-os-e1813.firebaseapp.com',projectId:'flow-os-e1813',storageBucket:'flow-os-e1813.firebasestorage.app',messagingSenderId:'1087373945494',appId:'1:1087373945494:web:a083700fd91bba9dd830b7',measurementId:'G-Q65MMH45CL'};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);enableIndexedDbPersistence(db).catch(()=>{});
@@ -14,25 +14,14 @@ const previousWeightLogs=[
 ['2026-12-01',60.00],['2026-12-02',60.05],['2026-12-03',59.90],['2026-12-04',59.85],['2026-12-05',59.40],['2026-12-06',59.20],['2026-12-07',59.90],['2026-12-08',60.00],['2026-12-09',59.90],['2026-12-10',59.35],['2026-12-11',60.05],['2026-12-12',59.45],['2026-12-14',59.00],['2026-12-16',59.75],['2026-12-19',58.85],['2026-12-20',58.70],['2026-12-21',58.40]
 ];
 
-const previousWorkoutLogs=[
- {date:'2026-10-28',title:'Legs · Glutes · Calves · Feet',exercises:'Wide squats — 1 × 12\nClose squats — 1 × 12\nNormal squats — 1 × 12\nFeet-out calf raises — 2 × 15\nFeet-in calf raises — 1 × 15\nGlute bridges — 2 × 10\nSingle-leg bridges — 1 × 10 each leg\nTibialis raises — 2 × 15\nPogo jumps — 1 × 100\nShort-foot holds — 2 × 90 sec\nNote: Core skipped due to fatigue.',status:'completed'},
- {date:'2026-10-30',title:'Forearms + Core',exercises:'Dead hangs — 2 × 15 sec\nHollow holds — 30 sec + 15 sec\nHanging knee raises — 1 × 5\n60 kg gripper — left: 35 + 65 reps; right: 75 + 75 reps',status:'completed'},
- {date:'2026-11-03',title:'Back',exercises:'Dead hangs — 30 sec, 15 sec\nScapular pull-ups — 12, 10 reps\nPull-ups — 5 reps',status:'completed'},
- {date:'2026-11-04',title:'Legs',exercises:'Assisted sissy squats — 10, 10 reps\nNormal squats — 13, 12 reps\nWide squats — 10, 10 reps\nClose squats — 15, 15 reps\nFeet-out calf raises — 15, 15 reps\nFeet-in calf raises — 15, 15 reps\nCalf raises — 15, 15 reps\nGlute bridges — 15, 15 reps\nWall sits — 30 sec, 30 sec\nTibialis raises — 20, 20 reps',status:'completed'},
- {date:'2026-11-09',title:'Chest',exercises:'Archer push-ups — 6, 10 reps\nDeficit push-ups — 10, 10 reps\nDips — 3, 5 reps\nChin-ups — 3 reps\nSphinx push-ups — 5, 10 reps',status:'logged'},
- {date:'2026-11-10',title:'Back',exercises:'Pull-ups — 5, 5, 5 reps\nScapular pull-ups — 5, 5 reps\nChin-ups — 5 reps',status:'logged'},
- {date:'2026-11-12',title:'Shoulders',exercises:'Pike push-ups — 6, 7 reps\nPseudo push-ups — 7, 6 reps',status:'logged'},
- {date:'2026-11-13',title:'Forearms + Core',exercises:'V-ups — 15, 15 reps\nNote: Only the V-up entry was recoverable from the old log.',status:'partial'}
-];
-async function importPreviousWorkouts(){
+async function removeImportedPreviousWorkouts(){
  if(!user)return;
  try{
   const snap=await getDocs(collection(db,'users',user.uid,'workouts'));
-  const existing=new Set(snap.docs.map(d=>d.data().date));
-  const missing=previousWorkoutLogs.filter(w=>!existing.has(w.date));
-  for(const w of missing)await addDoc(collection(db,'users',user.uid,'workouts'),{...w,imported:true,source:'previous-physique-project-log',createdAt:serverTimestamp()});
-  if(missing.length)console.info('Imported previous Physique workouts:',missing.length);
- }catch(e){console.warn('Previous workout import will retry at next sign-in:',e)}
+  const imported=snap.docs.filter(d=>d.data().source==='previous-physique-project-log');
+  for(const d of imported)await deleteDoc(d.ref);
+  if(imported.length)console.info('Removed imported reconstructed workout records:',imported.length);
+ }catch(e){console.warn('Could not remove imported workout records:',e)}
 }
 async function importPreviousWeights(){
  if(!user)return;
@@ -71,4 +60,4 @@ else if(tab==='history'){const now=new Date(),year=now.getFullYear(),month=now.g
 else{v.innerHTML=`<p class="eyebrow">ACCOUNT</p><h2>Profile</h2><div class="card"><h3>${safe(user?.displayName||'Guest')}</h3><p class="muted">${safe(user?.email||'Not signed in')}</p><p class="muted">Flow OS V1 · Personal training log</p></div>`}}
 async function saveWorkout(e){e.preventDefault();if(!user)return alert('Sign in first.');const f=new FormData(e.target),item={date:f.get('date'),title:f.get('title').trim(),exercises:f.get('exercises').trim(),createdAt:serverTimestamp()};try{await addDoc(collection(db,'users',user.uid,'workouts'),item);await load();tab='history';render()}catch(err){alert('Could not save workout: '+err.message)}}
 async function saveWeight(e){e.preventDefault();if(!user)return alert('Sign in first.');const f=new FormData(e.target),item={date:f.get('date'),kg:Number(f.get('kg')),createdAt:serverTimestamp()};try{await addDoc(collection(db,'users',user.uid,'weights'),item);await load();tab='progress';render()}catch(err){alert('Could not save weight: '+err.message)}}
-$('#authBtn').onclick=async()=>{try{if(user){if(isNative()){const {FirebaseAuthentication}=await import('@capacitor-firebase/authentication');await FirebaseAuthentication.signOut()}await signOut(auth)}else if(isNative()){const {FirebaseAuthentication}=await import('@capacitor-firebase/authentication');const result=await FirebaseAuthentication.signInWithGoogle();const credential=GoogleAuthProvider.credential(result.credential?.idToken);await signInWithCredential(auth,credential)}else await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){alert('Sign-in failed: '+(e.message||e))}};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});onAuthStateChanged(auth,async u=>{user=u;if(u){await importPreviousWeights();await importPreviousWorkouts();await load()}else{workouts=[];weights=[];render()}});render();
+$('#authBtn').onclick=async()=>{try{if(user){if(isNative()){const {FirebaseAuthentication}=await import('@capacitor-firebase/authentication');await FirebaseAuthentication.signOut()}await signOut(auth)}else if(isNative()){const {FirebaseAuthentication}=await import('@capacitor-firebase/authentication');const result=await FirebaseAuthentication.signInWithGoogle();const credential=GoogleAuthProvider.credential(result.credential?.idToken);await signInWithCredential(auth,credential)}else await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){alert('Sign-in failed: '+(e.message||e))}};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});onAuthStateChanged(auth,async u=>{user=u;if(u){await removeImportedPreviousWorkouts();await importPreviousWeights();await load()}else{workouts=[];weights=[];render()}});render();
