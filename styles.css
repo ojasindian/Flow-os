@@ -181,3 +181,59 @@ nav button.active{color:#F4F7ED!important}
     transform:translateX(calc(var(--active-index,0)*(100% + 5px)))!important;
   }
 }
+
+
+/* Final layout fixes: equal navigation alignment and matched progress fields */
+#nav button,
+#nav button.active{
+  display:grid!important;
+  place-items:center!important;
+  justify-content:center!important;
+  align-content:center!important;
+  text-align:center!important;
+  text-indent:0!important;
+  padding:0 1px!important;
+  margin:0!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  line-height:1.15!important;
+}
+#weightForm .row{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:end!important;
+  gap:10px!important;
+  width:100%!important;
+}
+#weightForm .field{
+  display:grid!important;
+  grid-template-rows:auto 46px!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:12px 0!important;
+  gap:6px!important;
+}
+#weightForm .field input{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:46px!important;
+  min-height:46px!important;
+  max-height:46px!important;
+  padding:0 11px!important;
+  line-height:normal!important;
+  box-sizing:border-box!important;
+  font:inherit!important;
+}
+@media(max-width:600px){
+  #nav button,#nav button.active{
+    justify-items:center!important;
+    text-align:center!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  #weightForm .row{gap:8px!important}
+  #weightForm .field input{font-size:14px!important}
+}
