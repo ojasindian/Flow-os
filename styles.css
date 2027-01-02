@@ -26,3 +26,23 @@ nav{background:rgba(5,6,5,.98)}
 .date-chip.selected strong,.date-chip.selected small{color:#050605}
 button.primary,nav button.active{background:var(--lime);border-color:var(--lime);color:#050605}
 .auth{color:var(--lime)}
+
+
+/* FINAL PALETTE OVERRIDE — true black + unmistakable neon green */
+:root{
+  --bg:#000000 !important;
+  --panel:#080808 !important;
+  --line:#202020 !important;
+  --lime:#39FF14 !important;
+  --muted:#A3A3A3 !important;
+}
+html,body{background:#000000 !important;color:#F5F5F5 !important}
+.card,.metric,.notice{background:#080808 !important;border-color:#202020 !important}
+input,textarea{background:#050505 !important;color:#FFFFFF !important;border-color:#292929 !important}
+nav{background:rgba(0,0,0,.99) !important}
+#nav{background:#000000 !important}
+button.primary,nav button.active{background:#39FF14 !important;border-color:#39FF14 !important;color:#000000 !important}
+.auth,.date-chip strong{color:#39FF14 !important}
+.date-chip{background:#080808 !important;border-color:#292929 !important}
+.date-chip.selected{background:#39FF14 !important;border-color:#39FF14 !important;color:#000000 !important}
+.date-chip.selected strong,.date-chip.selected small{color:#000000 !important}
