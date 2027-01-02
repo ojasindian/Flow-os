@@ -6,7 +6,7 @@ export default defineConfig({
     outDir: 'www',
     emptyOutDir: true,
     rollupOptions: {
-      external: (id) => /^https?:\\/\\//.test(id),
+      external: (id) => id.startsWith('https://') || id.startsWith('http://'),
     },
   },
 });
