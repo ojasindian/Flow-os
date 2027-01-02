@@ -659,3 +659,23 @@ input:focus,textarea:focus{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Weight trend graph */
+.trend-card{padding:17px 14px 14px!important}
+.trend-card>p{font-size:12px;margin:2px 0 12px}
+.weight-chart-wrap{width:100%;min-width:0}
+.chart-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.chart-summary>div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.055)}
+.chart-summary small{font-size:10px;color:#B4B9AE}
+.chart-summary strong{font-size:21px;letter-spacing:-.5px}
+.chart-summary em{font-size:11px;font-style:normal;color:#BFC5B7}
+.chart-summary .down{color:#DFFF9A}
+.chart-summary .up{color:#FFD18A}
+.weight-chart{display:block;width:100%;height:auto;min-height:180px;overflow:visible;margin:6px 0 0}
+.chart-extremes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:11px;margin-top:4px;color:#AEB5A5;font-size:10px}
+.chart-extremes b{color:#F2F5EA;font-weight:600;margin-left:3px}
+.chart-single{padding:18px 4px;text-align:center}
+.chart-single strong{display:block;font-size:28px;color:#DFFF9A}
+.chart-single span{color:#AEB5A5;font-size:12px}
+@media(max-width:380px){.chart-summary strong{font-size:18px}.chart-extremes{font-size:9px}}
