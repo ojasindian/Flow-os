@@ -423,3 +423,23 @@ nav button.active{color:#F4F7ED!important}
   background:linear-gradient(145deg,rgba(230,255,185,.78),rgba(183,230,74,.20))!important;
   opacity:.85;
 }
+
+
+/* Fine vertical centering for the native iPhone date text */
+#weightForm input[type="date"]{
+  display:flex!important;
+  align-items:center!important;
+  height:48px!important;
+  min-height:48px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  line-height:48px!important;
+}
+#weightForm input[type="date"]::-webkit-date-and-time-value{
+  display:inline-block!important;
+  line-height:normal!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  transform:translateY(2px)!important;
+}
