@@ -8,10 +8,34 @@ const $=s=>document.querySelector(s);const isNative=()=>Boolean(window.Capacitor
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
 const previousWeightLogs=[
-['2026-10-10',62.80],['2026-10-11',60.06],['2026-10-12',61.75],['2026-10-13',60.90],
-['2026-10-26',61.30],['2026-10-28',60.60],['2026-10-29',61.15],['2026-10-30',61.10],
-['2026-11-21',60.05],['2026-11-25',59.85],['2026-11-26',60.15],['2026-11-28',60.10],['2026-11-29',60.15],['2026-11-30',59.80],
-['2026-12-01',60.00],['2026-12-02',60.05],['2026-12-03',59.90],['2026-12-04',59.85],['2026-12-05',59.40],['2026-12-06',59.20],['2026-12-07',59.90],['2026-12-08',60.00],['2026-12-09',59.90],['2026-12-10',59.35],['2026-12-11',60.05],['2026-12-12',59.45],['2026-12-14',59.00],['2026-12-16',59.75],['2026-12-19',58.85],['2026-12-20',58.70],['2026-12-21',58.40]
+{date:'2026-10-10',kg:62.80},{date:'2026-10-11',kg:60.06},{date:'2026-10-12',kg:61.75},{date:'2026-10-13',kg:60.90},
+{date:'2026-10-21',kg:61.30,note:'3:05 PM',weighInType:'afternoon'},
+{date:'2026-10-28',kg:60.60,note:'Later in day',weighInType:'later-day'},
+{date:'2026-10-29',kg:61.15,note:'Morning',weighInType:'morning'},
+{date:'2026-10-30',kg:61.10,note:'Morning',weighInType:'morning'},
+{date:'2026-11-21',kg:60.05,note:'After food',weighInType:'after-food'},
+{date:'2026-11-25',kg:59.85,note:'Fasting',weighInType:'fasting'},
+{date:'2026-11-26',kg:60.15,note:'Fasting',weighInType:'fasting'},
+{date:'2026-11-28',kg:60.10,note:'Fasting',weighInType:'fasting'},
+{date:'2026-11-29',kg:60.15,note:'Fasting',weighInType:'fasting'},
+{date:'2026-11-30',kg:59.80,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-01',kg:60.00,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-02',kg:60.05,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-03',kg:59.90,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-04',kg:59.85,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-05',kg:59.40,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-06',kg:59.20,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-07',kg:59.90,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-08',kg:60.00,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-09',kg:59.90,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-10',kg:59.35,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-11',kg:60.05,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-12',kg:59.45,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-14',kg:59.00,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-16',kg:59.75,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-19',kg:58.85,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-20',kg:58.70,note:'Fasting',weighInType:'fasting'},
+{date:'2026-12-21',kg:58.40,note:'Fasting',weighInType:'fasting'}
 ];
 
 async function removeImportedPreviousWorkouts(){
@@ -26,11 +50,16 @@ async function removeImportedPreviousWorkouts(){
 async function importPreviousWeights(){
  if(!user)return;
  try{
-  const snap=await getDocs(collection(db,'users',user.uid,'weights'));
-  const existing=new Set(snap.docs.map(d=>d.data().date));
-  const missing=previousWeightLogs.filter(([date])=>!existing.has(date));
-  for(const [date,kg] of missing)await addDoc(collection(db,'users',user.uid,'weights'),{date,kg,imported:true,source:'previous-chat-log',createdAt:serverTimestamp()});
-  if(missing.length)console.info('Imported historical weight entries:',missing.length);
+  const ref=collection(db,'users',user.uid,'weights');
+  const snap=await getDocs(ref);
+  const oldImported=snap.docs.filter(d=>d.data().source==='previous-chat-log');
+  for(const d of oldImported)await deleteDoc(d.ref);
+  const keepDates=new Set(snap.docs.filter(d=>d.data().source!=='previous-chat-log').map(d=>d.data().date));
+  for(const entry of previousWeightLogs){
+   if(keepDates.has(entry.date))continue;
+   await addDoc(ref,{...entry,imported:true,source:'previous-chat-log',createdAt:serverTimestamp()});
+  }
+  if(oldImported.length||previousWeightLogs.length)console.info('Synced exact previous weight log:',previousWeightLogs.length,'dated measurements; 13 Dec intentionally has no entry.');
  }catch(e){console.warn('Historical weight import will retry at next sign-in:',e)}
 }
 function weightChart(){
