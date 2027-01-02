@@ -730,3 +730,45 @@ input:focus,textarea:focus{
     transform:translate3d(calc(var(--active-index,0)*(100% + 5px)),0,0)!important;
   }
 }
+
+
+/* Keep the Training tab's native iPhone date control inside the form width */
+#workoutForm{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+#workoutForm .field{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+#workoutForm input[type="date"]{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  padding:0 10px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+  font-size:14px!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+#workoutForm input[type="date"]::-webkit-date-and-time-value{
+  text-align:left!important;
+  margin:0!important;
+  min-height:1.4em!important;
+}
+@media(max-width:380px){
+  #workoutForm input[type="date"]{font-size:12px!important;padding:0 7px!important}
+}
